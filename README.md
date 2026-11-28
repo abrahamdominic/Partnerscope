@@ -27,6 +27,15 @@ On a fresh database, open **Discover** and choose **Sync now** (or run `npm run 
 | `npm run typecheck` | Checks TypeScript without emitting files. |
 | `npm run build` | Creates a production build; `npm start` serves it. |
 
+## Netlify deployment
+
+Netlify runs this Next.js app through its serverless OpenNext runtime; it does **not** run `npm start` or `scripts/setup-db.mjs`. To keep the published site working without a long-lived server:
+
+- The database is created at `/tmp/partnerscope.db` on Netlify (the app directory is read-only, but `/tmp` is writable). Set `DATABASE_URL` to an absolute writable path only if you know what you are doing.
+- A compact, sourced catalog snapshot in `deploy/partnerscope-seed.db` is copied into `/tmp` on a cold start, then runtime migrations are applied. Discover is populated immediately instead of returning a 500 on an empty database.
+- `/api/health` reports the active database path, whether the seed was used, any fallback reason and the number of protocol rows. It returns JSON details if startup fails.
+- **Sync now** updates the current serverless instance. Because `/tmp` is per-instance and ephemeral, a refresh is not durable across a cold start; use a persistent external datastore or Netlify Server if you need shared, writable state.
+
 ## What you can do
 
 - **Discover** — search and sort protocols by TVL, 7-day change, fees and DEX volume. Unknown values always sort last and display as `unknown`.
@@ -70,3 +79,4 @@ The UI includes a skip link, labeled primary navigation, visible keyboard focus,
 - **Logos show initials** — run `npm run sync` to refresh icon URLs, then check whether your network blocks `icons.llamao.fi`. The fallback is intentional; no unverified image is substituted.
 - **Onchain fields show `unknown`** — add the relevant RPC URL or `ETHERSCAN_API_KEY` in `.env.local` and restart. Base Mainnet requires a paid-tier Etherscan key.
 - **Slow first sync** — set `AUTO_SYNC_ON_START=1` to run it automatically during `npm run dev`, or keep the default and trigger it manually.
+- **Netlify shows `Internal Server Error`** — open `/api/health`. It reports the database path, seed/fallback state and the exact startup exception instead of a blank 500.
