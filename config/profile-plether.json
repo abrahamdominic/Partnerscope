@@ -1,0 +1,39 @@
+{
+  "id": "plether-seed",
+  "name": "Plether — seed partnership thesis",
+  "description": "Editable seed profile. Align these preferences and weights with Plether's actual partnership mandate before using the shortlist for outreach.",
+  "version": 1,
+  "partnerTypes": [
+    "non-usd-stablecoin-issuer",
+    "dex",
+    "lending",
+    "infrastructure"
+  ],
+  "partnerTypeRules": [
+    { "type": "non-usd-stablecoin-issuer", "protocolType": "stablecoin", "category": "Stablecoin" },
+    { "type": "dex", "category": "DEXs" },
+    { "type": "lending", "category": "Lending" },
+    { "type": "infrastructure", "category": "Infrastructure" }
+  ],
+  "chainPreferences": ["Ethereum", "Arbitrum", "Base"],
+  "categoryPreferences": ["Stablecoin", "DEXs", "Lending", "Liquid Staking", "Bridge"],
+  "excludedCategories": [],
+  "minTvlUsd": null,
+  "weights": {
+    "traction": 28,
+    "activity": 16,
+    "reachability": 18,
+    "chainFit": 14,
+    "transparency": 12,
+    "profileFit": 12
+  },
+  "thresholds": {
+    "tvlFullUsd": 1000000000,
+    "feesFullUsd": 1000000,
+    "volumeFullUsd": 10000000,
+    "weeklyCommitsFull": 20,
+    "activeWeeksFull": 26,
+    "starsFull": 5000,
+    "freshnessMaxDays": 14
+  }
+}

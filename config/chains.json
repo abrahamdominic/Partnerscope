@@ -1,0 +1,39 @@
+[
+  {
+    "key": "ethereum",
+    "name": "Ethereum",
+    "chainId": 1,
+    "rpcEnv": "RPC_ETHEREUM",
+    "explorerApiBase": "https://api.etherscan.io/v2/api",
+    "isTestnet": false,
+    "enabled": true
+  },
+  {
+    "key": "arbitrum",
+    "name": "Arbitrum",
+    "chainId": 42161,
+    "rpcEnv": "RPC_ARBITRUM",
+    "explorerApiBase": "https://api.etherscan.io/v2/api",
+    "isTestnet": false,
+    "enabled": true
+  },
+  {
+    "key": "base",
+    "name": "Base",
+    "chainId": 8453,
+    "rpcEnv": "RPC_BASE",
+    "explorerApiBase": "https://api.etherscan.io/v2/api",
+    "isTestnet": false,
+    "enabled": true
+  },
+  {
+    "key": "arbitrum-sepolia",
+    "name": "Arbitrum Sepolia",
+    "chainId": 421614,
+    "rpcEnv": "RPC_ARBITRUM_SEPOLIA",
+    "defaultRpcUrl": "https://sepolia-rollup.arbitrum.io/rpc",
+    "explorerApiBase": "https://api.etherscan.io/v2/api",
+    "isTestnet": true,
+    "enabled": true
+  }
+]
